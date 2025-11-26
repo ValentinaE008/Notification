@@ -1,0 +1,84 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.kapt'
+    id 'com.google.gms.google-services'
+
+}
+
+android {
+    compileSdk 36
+    namespace = 'ru.netology.nmedia'
+
+
+    defaultConfig {
+        applicationId "ru.netology.nmedia"
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        viewBinding = true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+}
+
+def core_version = "1.8.0"
+def appcompat_version = "1.4.2"
+def mdc_version = "1.6.1"
+def constraintlayout_version = "2.1.4"
+def activity_version = "1.5.1"
+def fragment_version = "1.5.1"
+def lifecycle_version = "2.5.1"
+def recyclerview_version = "1.2.1"
+def nav_version = "2.5.1"
+def gson_version = "2.9.0"
+def room_ver = "2.8.3"
+
+def junit_version = "4.13.2"
+def ext_junit_version = "1.1.3"
+def espresso_core_version = "3.4.0"
+
+dependencies {
+
+    implementation libs.core.ktx.v180
+    implementation libs.appcompat.v142
+    implementation libs.google.material.v161
+    implementation libs.constraintlayout.v214
+    implementation libs.androidx.activity.ktx.v151
+    implementation libs.androidx.fragment.ktx.v151
+    implementation libs.androidx.lifecycle.viewmodel.ktx.v251
+    implementation libs.androidx.lifecycle.livedata.ktx.v251
+    implementation libs.androidx.recyclerview.v121
+    implementation libs.navigation.fragment.ktx.v251
+    implementation libs.navigation.ui.ktx.v251
+    implementation libs.google.gson.v290
+    implementation libs.androidx.room.room.runtime.v243
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.messaging.ktx
+    implementation libs.play.services.base
+
+    //noinspection KaptUsageInsteadOfKsp
+    kapt "androidx.room:room-compiler:$room_ver"
+
+    testImplementation libs.junit
+    androidTestImplementation libs.junit.v113
+    androidTestImplementation libs.espresso.core.v340
+}
